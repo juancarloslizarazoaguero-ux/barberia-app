@@ -10,7 +10,7 @@ window.BARBERIA_CONFIG = {
   eslogan: "Corte, barba y cuidado con experiencia",
   telefono: "300 000 0000",
   whatsapp: "573000000000", // código país + número, sin espacios ni "+"
-  ciudad: "Ciudad, Departamento",
+  ciudad: "Bogotá, Colombia",
   direccion: "Dirección del local",
   horario: "Lunes a sábado · 8:00 a.m. – 8:00 p.m.",
   claveAdmin: "cambiar-clave",
