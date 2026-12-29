@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Agenda tu cita de corte y barba por WhatsApp. Servicios, precios y horarios en un solo lugar.">
   <title>Barbería · Agendar cita</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -23,6 +24,7 @@
       </a>
       <nav class="nav">
         <a href="#servicios">Servicios</a>
+        <a href="#equipo">Equipo</a>
         <a href="#cita" class="btn btn-primary btn-sm">Agendar cita</a>
         <button type="button" class="btn btn-ghost btn-sm" id="open-admin">Admin</button>
       </nav>
@@ -40,6 +42,7 @@
             <a href="#cita" class="btn btn-primary">Agendar ahora →</a>
             <a href="#servicios" class="btn btn-outline">Ver precios</a>
           </div>
+          <div class="hero-badges" id="hero-badges"></div>
         </div>
         <aside class="hero-card">
           <h3>Información</h3>
@@ -56,12 +59,44 @@
         <div class="section-head">
           <span class="eyebrow">Servicios y precios</span>
           <h2>Lo que ofrecemos</h2>
+          <p>Selecciona el servicio y te llevamos directo al formulario de cita.</p>
         </div>
+        <div class="chips" id="category-chips"></div>
         <div class="services-grid" id="services-grid"></div>
       </div>
     </section>
 
-    <section class="section section-soft" id="cita">
+    <section class="section section-soft" id="equipo">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Nuestro equipo</span>
+          <h2>Quién te atiende</h2>
+        </div>
+        <div class="team-grid" id="team-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="galeria">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Galería</span>
+          <h2>Trabajos y ambiente</h2>
+        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="resenas">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Opiniones</span>
+          <h2>Lo que dicen nuestros clientes</h2>
+        </div>
+        <div class="reviews-grid" id="reviews-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="cita">
       <div class="wrap booking-layout">
         <div class="booking-copy">
           <span class="eyebrow">Reserva</span>
@@ -71,6 +106,10 @@
             <div><b>1</b><span>Elige servicio y barbero</span></div>
             <div><b>2</b><span>Selecciona fecha y hora</span></div>
             <div><b>3</b><span>Confirma por WhatsApp</span></div>
+          </div>
+          <div class="policy-box">
+            <strong>Política de citas</strong>
+            <p>Los horarios ocupados se bloquean automáticamente. Si no puedes asistir, cancela desde «Consulta tus citas» para liberar el espacio.</p>
           </div>
         </div>
 
@@ -101,14 +140,18 @@
               <select id="hora" name="hora" required></select>
             </div>
           </div>
+          <div class="field">
+            <label for="nota">Nota opcional</label>
+            <input id="nota" name="nota" type="text" placeholder="Ej. fade bajo, sin perfume">
+          </div>
           <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
           <button type="submit" class="btn btn-primary btn-block">Confirmar cita por WhatsApp →</button>
-          <p class="form-note">Horarios ocupados se deshabilitan automáticamente para la fecha y barbero elegidos.</p>
+          <p class="form-note">Horarios ocupados o pasados se deshabilitan para la fecha y barbero elegidos.</p>
         </form>
       </div>
     </section>
 
-    <section class="section" id="consultar">
+    <section class="section section-soft" id="consultar">
       <div class="wrap narrow">
         <div class="section-head">
           <span class="eyebrow">Para clientes</span>
@@ -153,8 +196,9 @@
         <h3>Panel de administración</h3>
         <button type="button" class="icon-btn" data-close="admin-modal" aria-label="Cerrar">✕</button>
       </div>
+
       <div id="admin-login">
-        <p>Ingresa la clave de administrador para ver y gestionar las citas.</p>
+        <p>Ingresa la clave de administrador para gestionar citas y configurar el negocio.</p>
         <div class="field">
           <label for="admin-pass">Clave</label>
           <input id="admin-pass" type="password" placeholder="Clave de acceso">
@@ -162,16 +206,85 @@
         <p class="form-msg" id="login-msg"></p>
         <button type="button" class="btn btn-primary btn-block" id="login-btn">Ingresar</button>
       </div>
+
       <div id="admin-content" hidden>
-        <div class="admin-bar">
-          <input type="date" id="admin-filter">
-          <div class="admin-actions">
-            <button type="button" class="btn btn-outline btn-sm" id="admin-clear-filter">Todas</button>
+        <div class="admin-tabs" role="tablist">
+          <button type="button" class="tab active" data-tab="citas">Citas</button>
+          <button type="button" class="tab" data-tab="stats">Estadísticas</button>
+          <button type="button" class="tab" data-tab="config">Configuración</button>
+        </div>
+
+        <!-- Pestaña Citas -->
+        <div class="tab-panel" id="tab-citas">
+          <div class="admin-bar">
+            <input type="search" id="admin-search" placeholder="Buscar nombre o teléfono">
+            <input type="date" id="admin-filter">
+            <select id="admin-status-filter">
+              <option value="">Todos los estados</option>
+              <option value="pendiente">Pendiente</option>
+              <option value="confirmada">Confirmada</option>
+              <option value="completada">Completada</option>
+              <option value="cancelada">Cancelada</option>
+            </select>
+            <button type="button" class="btn btn-outline btn-sm" id="admin-clear-filter">Limpiar</button>
+          </div>
+          <div class="admin-toolbar">
             <button type="button" class="btn btn-outline btn-sm" id="admin-export">Exportar CSV</button>
+            <button type="button" class="btn btn-outline btn-sm" id="admin-backup">Respaldo JSON</button>
+            <button type="button" class="btn btn-outline btn-sm" id="admin-restore">Importar JSON</button>
+            <input type="file" id="admin-restore-file" accept="application/json,.json" hidden>
+            <button type="button" class="btn btn-outline btn-sm" id="admin-demo">Cargar datos de ejemplo</button>
             <button type="button" class="btn btn-danger btn-sm" id="admin-delete-all">Borrar todas</button>
           </div>
+          <div id="admin-list" class="admin-list"></div>
         </div>
-        <div id="admin-list" class="admin-list"></div>
+
+        <!-- Pestaña Estadísticas -->
+        <div class="tab-panel" id="tab-stats" hidden>
+          <div class="stats-grid" id="stats-grid"></div>
+          <div class="stats-blocks">
+            <div>
+              <h4>Por servicio</h4>
+              <div id="stats-servicios" class="bar-list"></div>
+            </div>
+            <div>
+              <h4>Por barbero</h4>
+              <div id="stats-barberos" class="bar-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pestaña Configuración -->
+        <div class="tab-panel" id="tab-config" hidden>
+          <p class="config-hint">Los cambios se guardan en este navegador y reemplazan la plantilla <code>config.js</code>. No necesitas editar código.</p>
+          <div class="config-grid" id="config-basic"></div>
+          <div class="config-section">
+            <h4>Servicios</h4>
+            <div id="config-servicios" class="config-rows"></div>
+            <button type="button" class="btn btn-outline btn-sm" id="add-servicio">+ Agregar servicio</button>
+          </div>
+          <div class="config-section">
+            <h4>Barberos</h4>
+            <div id="config-barberos" class="config-rows"></div>
+            <button type="button" class="btn btn-outline btn-sm" id="add-barbero">+ Agregar barbero</button>
+          </div>
+          <div class="config-section">
+            <h4>Horarios y días</h4>
+            <div class="field">
+              <label for="config-horas">Horarios disponibles (separados por coma, formato 24 h)</label>
+              <textarea id="config-horas" rows="3"></textarea>
+            </div>
+            <div class="field">
+              <label>Días cerrados</label>
+              <div class="day-checks" id="config-dias"></div>
+            </div>
+          </div>
+          <div class="config-actions">
+            <button type="button" class="btn btn-primary" id="config-save">Guardar configuración</button>
+            <button type="button" class="btn btn-danger" id="config-reset">Restablecer plantilla</button>
+          </div>
+          <p class="form-msg" id="config-msg"></p>
+        </div>
       </div>
     </div>
   </div>
